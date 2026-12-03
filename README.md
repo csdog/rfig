@@ -108,7 +108,8 @@ Start typing to see one gray recommendation inline and a colored menu of up to f
 | --- | --- |
 | `Command+↑/↓` or `Command+←/→` | Change the inline recommendation on configured macOS terminals |
 | `Command+1` … `Command+5` | Jump to a ranked recommendation |
-| `Option/Alt+↑/↓`, `Option/Alt+←/→`, `Option/Alt+1…5` | Portable fallback for terminals that do not forward Command |
+| `Option/Alt+↑/↓`, `Option/Alt+1…5` | Portable fallback for terminals that do not forward Command |
+| `Option/Alt+←/→` | Move by word in zsh. Select the previous or next candidate in other shells. |
 | `Tab` | Insert the gray recommendation; with no recommendation, use the shell's native completion |
 | `↑` / `↓` | Use the shell's native history navigation |
 | `→` / `←` | Use the shell's native cursor movement |

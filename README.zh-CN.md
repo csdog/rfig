@@ -108,7 +108,8 @@ macOS 上执行一次 `rfig terminal-keys`，再打开新的 Terminal.app 窗口
 | --- | --- |
 | `Command+↑/↓` 或 `Command+←/→` | 在已配置的 macOS 终端中切换灰色内联推荐 |
 | `Command+1` … `Command+5` | 跳到排序中的指定推荐 |
-| `Option/Alt+↑/↓`、`Option/Alt+←/→`、`Option/Alt+1…5` | 终端不转发 Command 时使用的兼容方式 |
+| `Option/Alt+↑/↓`、`Option/Alt+1…5` | 终端不转发 Command 时使用的兼容方式 |
+| `Option/Alt+←/→` | 在 zsh 中按词移动光标，在其他 Shell 中选择上一条或下一条候选 |
 | `Tab` | 插入灰色推荐；没有推荐时使用 Shell 原生补全 |
 | `↑` / `↓` | 使用 Shell 原生历史导航 |
 | `→` / `←` | 使用 Shell 原生光标移动 |

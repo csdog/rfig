@@ -526,11 +526,13 @@ for _rfig_keymap in emacs viins; do
   # the terminal is configured to forward them instead of handling them itself.
   bindkey -M "$_rfig_keymap" '^[[1;3A' _rfig_up
   bindkey -M "$_rfig_keymap" '^[[1;9A' _rfig_up
-  bindkey -M "$_rfig_keymap" '^[[1;3D' _rfig_up
+  bindkey -M "$_rfig_keymap" '^[[1;3D' backward-word
+  bindkey -M "$_rfig_keymap" '^[^[[D' backward-word
   bindkey -M "$_rfig_keymap" '^[[1;9D' _rfig_up
   bindkey -M "$_rfig_keymap" '^[[1;3B' _rfig_down
   bindkey -M "$_rfig_keymap" '^[[1;9B' _rfig_down
-  bindkey -M "$_rfig_keymap" '^[[1;3C' _rfig_down
+  bindkey -M "$_rfig_keymap" '^[[1;3C' forward-word
+  bindkey -M "$_rfig_keymap" '^[^[[C' forward-word
   bindkey -M "$_rfig_keymap" '^[[1;9C' _rfig_down
   for _rfig_number in 1 2 3 4 5; do
     bindkey -M "$_rfig_keymap" "^[${_rfig_number}" "_rfig_select_${_rfig_number}"
@@ -640,7 +642,7 @@ if [[ -o interactive && -z ${RFIG_PROVIDER-} ]] && (( $+commands[rfig] )); then
   # Handoff bindings also cover an empty prompt. All in-session keys use crossterm.
   for _rfig_keymap in emacs viins; do
     bindkey -M "$_rfig_keymap" '^I' _rfig_rust_edit
-    for _rfig_key in '^[[1;3A' '^[[1;3B' '^[[1;3C' '^[[1;3D' '^[^[[A' '^[^[[B' '^[^[[C' '^[^[[D'; do
+    for _rfig_key in '^[[1;3A' '^[[1;3B' '^[^[[A' '^[^[[B'; do
       bindkey -M "$_rfig_keymap" "$_rfig_key" _rfig_rust_edit
     done
   done

@@ -249,7 +249,7 @@ with tempfile.TemporaryDirectory() as temp:
         "_rfig_file_values() { compadd biz-center; }\n"
         "_rfig_branch_completion() { _alternative 'branches:branch:_rfig_branch_values' 'files:file:_rfig_file_values'; }\n"
         "compdef _rfig_branch_completion rfigbranchfixture\n"
-        f"_rfig_snapshot() {{ print -r -- \"$BUFFER\" > {home / 'buffer'}; print -rl -- \"${{_rfig_hits[@]}}\" > {home / 'hits'}; }}\n"
+        f"_rfig_snapshot() {{ print -r -- \"$CURSOR\" > {home / 'cursor'}; print -r -- \"$BUFFER\" > {home / 'buffer'}; print -rl -- \"${{_rfig_hits[@]}}\" > {home / 'hits'}; }}\n"
         "zle -N _rfig_snapshot\nbindkey '^X' _rfig_snapshot\n"
     )
     child_path=f"{home / '.local/bin'}:{home / 'bin'}:{os.environ['PATH']}"
@@ -370,6 +370,17 @@ with tempfile.TemporaryDirectory() as temp:
         os.write(fd, b"\r")
         wait_for(fd, b"RFIG> ")
         assert (home / "fixture-args").read_text() == "zeta\n"
+
+        os.write(fd, b"rfigfixture al")
+        wait_for_redraw(fd)
+        os.write(fd, b"\x1b[1;3D")
+        wait_for_redraw(fd)
+        wait_for_buffer(fd, home, "rfigfixture al")
+        assert int((home / "cursor").read_text()) == len("rfigfixture ")
+        os.write(fd, b"\x1b[1;3C")
+        wait_for_buffer(fd, home, "rfigfixture al")
+        assert int((home / "cursor").read_text()) == len("rfigfixture al")
+        os.write(fd, b"\x15")
 
         os.write(fd, b"rfigfixture")
         wait_for_redraw(fd)

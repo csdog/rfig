@@ -456,12 +456,6 @@ pub fn run(
                 "\x1b[1;3B" | "\x1b\x1b[B" => {
                     Some(event::KeyEvent::new(KeyCode::Down, KeyModifiers::ALT))
                 }
-                "\x1b[1;3C" | "\x1b\x1b[C" => {
-                    Some(event::KeyEvent::new(KeyCode::Right, KeyModifiers::ALT))
-                }
-                "\x1b[1;3D" | "\x1b\x1b[D" => {
-                    Some(event::KeyEvent::new(KeyCode::Left, KeyModifiers::ALT))
-                }
                 _ => None,
             });
     let mut memory = Memory::load(
@@ -603,6 +597,18 @@ pub fn run(
                 let ctrl = key.modifiers.contains(KeyModifiers::CONTROL);
                 let alt = key.modifiers.contains(KeyModifiers::ALT);
                 let super_key = key.modifiers.contains(KeyModifiers::SUPER);
+                if shell_is_zsh && key.modifiers == KeyModifiers::ALT {
+                    let sequence = match key.code {
+                        KeyCode::Left => Some(b"\x1b[1;3D"),
+                        KeyCode::Right => Some(b"\x1b[1;3C"),
+                        _ => None,
+                    };
+                    if let Some(sequence) = sequence {
+                        fs::write(snapshot.join("selection"), (selected + 1).to_string())?;
+                        fs::write(snapshot.join("key"), sequence)?;
+                        break "native";
+                    }
+                }
                 if (key.code == KeyCode::Tab
                     || ((alt || super_key)
                         && matches!(
